@@ -1,0 +1,21 @@
+# Introduction to Artificial Intelligence
+
+Artificial Intelligence is a branch of computer science that focuses on building systems capable of performing tasks that typically require human intelligence.
+
+## Machine Learning
+
+Machine Learning is a subset of Artificial Intelligence. It enables systems to learn patterns from data and improve their performance without being explicitly programmed.
+
+Common machine learning approaches include supervised learning, unsupervised learning, and reinforcement learning.
+
+## Deep Learning
+
+Deep Learning is a subset of Machine Learning that uses artificial neural networks with multiple layers.
+
+It is widely used in image recognition, natural language processing, speech recognition, and autonomous systems.
+
+## Natural Language Processing
+
+Natural Language Processing enables computers to understand, interpret, and generate human language.
+
+Applications include chatbots, machine translation, sentiment analysis, and text summarization.

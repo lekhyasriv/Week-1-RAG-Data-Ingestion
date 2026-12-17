@@ -1,0 +1,38 @@
+[
+    {
+        "query": "What is deep learning and how does it work?",
+        "expected_source": "sample.txt"
+    },
+    {
+        "query": "What are supervised and unsupervised learning?",
+        "expected_source": "sample.txt"
+    },
+    {
+        "query": "What is natural language processing?",
+        "expected_source": "sample.txt"
+    },
+    {
+        "query": "What are Python data structures?",
+        "expected_source": "sample.md"
+    },
+    {
+        "query": "How are functions used in Python?",
+        "expected_source": "sample.md"
+    },
+    {
+        "query": "What is Python programming?",
+        "expected_source": "sample.md"
+    },
+    {
+        "query": "What is a relational database?",
+        "expected_source": "sample.pdf"
+    },
+    {
+        "query": "What is SQL used for?",
+        "expected_source": "sample.pdf"
+    },
+    {
+        "query": "What operations can be performed on a database?",
+        "expected_source": "sample.pdf"
+    }
+]

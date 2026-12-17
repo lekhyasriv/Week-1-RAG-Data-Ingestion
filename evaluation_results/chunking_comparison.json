@@ -1,0 +1,37 @@
+[
+    {
+        "strategy": "fixed_size",
+        "total_chunks": 10,
+        "ingestion_time_seconds": 3.585,
+        "hit_rate_at_3": 1.0,
+        "mrr": 1.0
+    },
+    {
+        "strategy": "recursive",
+        "total_chunks": 11,
+        "ingestion_time_seconds": 3.624,
+        "hit_rate_at_3": 1.0,
+        "mrr": 1.0
+    },
+    {
+        "strategy": "token_based",
+        "total_chunks": 3,
+        "ingestion_time_seconds": 2.385,
+        "hit_rate_at_3": 1.0,
+        "mrr": 1.0
+    },
+    {
+        "strategy": "markdown",
+        "total_chunks": 12,
+        "ingestion_time_seconds": 2.435,
+        "hit_rate_at_3": 1.0,
+        "mrr": 1.0
+    },
+    {
+        "strategy": "semantic",
+        "total_chunks": 25,
+        "ingestion_time_seconds": 2.416,
+        "hit_rate_at_3": 1.0,
+        "mrr": 1.0
+    }
+]
