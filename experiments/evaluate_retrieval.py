@@ -8,9 +8,6 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.pipeline.ingestion import IngestionPipeline
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT_ROOT))
-
 
 DATASET_PATH = PROJECT_ROOT / "evaluation_results/retrieval_dataset.json"
 STORE_PATH = PROJECT_ROOT / "data/processed/faiss_store"
@@ -28,7 +25,7 @@ def evaluate():
     pipeline = IngestionPipeline()
     pipeline.load(STORE_PATH)
 
-    recall_scores = []
+    hit_scores = []
     reciprocal_ranks = []
 
     for item in dataset:
@@ -49,25 +46,26 @@ def evaluate():
             if source == expected_source
         ]
 
-        recall = 1.0 if relevant_ranks else 0.0
+        hit_rate = 1.0 if relevant_ranks else 0.0
+
         reciprocal_rank = (
             1.0 / relevant_ranks[0]
             if relevant_ranks
             else 0.0
         )
 
-        recall_scores.append(recall)
+        hit_scores.append(hit_rate)
         reciprocal_ranks.append(reciprocal_rank)
 
         print(f"\nQuery: {query}")
         print(f"Expected source: {expected_source}")
         print(f"Retrieved sources: {retrieved_sources}")
-        print(f"Recall@3: {recall}")
+        print(f"Hit Rate@3: {hit_rate}")
         print(f"Reciprocal Rank: {reciprocal_rank}")
 
     metrics = {
         "total_queries": len(dataset),
-        "recall_at_3": sum(recall_scores) / len(recall_scores),
+        "hit_rate_at_3": sum(hit_scores) / len(hit_scores),
         "mean_reciprocal_rank": (
             sum(reciprocal_ranks) / len(reciprocal_ranks)
         )

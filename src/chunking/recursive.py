@@ -107,7 +107,18 @@ class RecursiveChunker(BaseChunker):
                 final_chunks.append(content)
 
             else:
-                prefix = final_chunks[-1][-self.overlap:]
+                previous = final_chunks[-1]
+                start = len(previous) - self.overlap
+                prefix = previous[start:]
+
+                if start > 0 and not previous[start - 1].isspace():
+                    boundary = next(
+                        (i for i, char in enumerate(prefix) if char.isspace()),
+                        None
+                    )
+                    if boundary is not None:
+                        prefix = prefix[boundary + 1:]
+
                 final_chunks.append(prefix + content)
 
         # Attach metadata.

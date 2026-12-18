@@ -10,6 +10,7 @@ def mock_pipeline(monkeypatch):
     pipeline = IngestionPipeline.__new__(IngestionPipeline)
 
     pipeline.strategy = "recursive"
+    pipeline.embedding_model = "sentence-transformers/all-MiniLM-L6-v2"
     pipeline.vector_store = None
 
     class FakeEmbedder:
@@ -139,7 +140,7 @@ def test_load_saved_vector_store(mock_pipeline, tmp_path):
     store.add(chunks, embeddings)
 
     # Save the vector store.
-    store.save(tmp_path)
+    store.save(tmp_path, mock_pipeline.embedding_model)
 
     # Load it through the pipeline.
     mock_pipeline.load(tmp_path)

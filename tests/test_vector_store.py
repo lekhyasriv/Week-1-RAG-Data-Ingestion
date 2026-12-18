@@ -119,9 +119,9 @@ def test_save_and_load(sample_data, tmp_path):
     store = FAISSVectorStore(dimension=3)
 
     store.add(chunks, embeddings)
-    store.save(tmp_path)
+    store.save(tmp_path, "test-model")
 
-    loaded_store = FAISSVectorStore.load(tmp_path)
+    loaded_store = FAISSVectorStore.load(tmp_path, "test-model")
 
     assert loaded_store.index.ntotal == 3
     assert len(loaded_store.documents) == 3
@@ -133,4 +133,28 @@ def test_save_and_load(sample_data, tmp_path):
 
 def test_load_missing_files(tmp_path):
     with pytest.raises(FileNotFoundError):
-        FAISSVectorStore.load(tmp_path)
+        FAISSVectorStore.load(tmp_path, "test-model")
+
+
+def test_load_rejects_embedding_model_mismatch(sample_data, tmp_path):
+    chunks, embeddings = sample_data
+    store = FAISSVectorStore(dimension=3)
+
+    store.add(chunks, embeddings)
+    store.save(tmp_path, "model-a")
+
+    with pytest.raises(ValueError, match="Embedding model mismatch"):
+        FAISSVectorStore.load(tmp_path, "model-b")
+
+
+def test_load_rejects_missing_model_metadata(sample_data, tmp_path):
+    chunks, embeddings = sample_data
+    store = FAISSVectorStore(dimension=3)
+
+    store.add(chunks, embeddings)
+    store.save(tmp_path, "test-model")
+
+    (tmp_path / "metadata.json").unlink()
+
+    with pytest.raises(FileNotFoundError, match="Embedding model metadata"):
+        FAISSVectorStore.load(tmp_path, "test-model")

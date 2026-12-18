@@ -121,7 +121,7 @@ class FAISSVectorStore:
 
         return results
 
-    def save(self, directory: str | Path) -> None:
+    def save(self, directory: str | Path, embedding_model: str) -> None:
 
         directory = Path(directory)
         directory.mkdir(parents=True, exist_ok=True)
@@ -130,6 +130,9 @@ class FAISSVectorStore:
             self.index,
             str(directory / "index.faiss")
         )
+
+        with open(directory / "metadata.json", "w", encoding="utf-8") as file:
+            json.dump({"embedding_model": embedding_model}, file, indent=2)
 
         with open(
             directory / "documents.json",
@@ -144,7 +147,7 @@ class FAISSVectorStore:
             )
 
     @classmethod
-    def load(cls, directory: str | Path):
+    def load(cls, directory: str | Path, embedding_model: str):
 
         directory = Path(directory)
 
@@ -154,6 +157,22 @@ class FAISSVectorStore:
         if not index_path.exists() or not documents_path.exists():
             raise FileNotFoundError(
                 "FAISS index or document metadata file not found."
+            )
+
+        metadata_path = directory / "metadata.json"
+
+        if not metadata_path.exists():
+            raise FileNotFoundError("Embedding model metadata not found.")
+
+        with open(metadata_path, encoding="utf-8") as file:
+            metadata = json.load(file)
+
+        stored_model = metadata.get("embedding_model")
+
+        if stored_model != embedding_model:
+            raise ValueError(
+                f"Embedding model mismatch: store uses {stored_model}, "
+                f"but pipeline uses {embedding_model}."
             )
 
         index = faiss.read_index(str(index_path))

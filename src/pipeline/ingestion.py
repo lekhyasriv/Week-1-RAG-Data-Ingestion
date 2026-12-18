@@ -21,6 +21,7 @@ class IngestionPipeline:
 
         self.strategy = strategy
         self.chunk_size = chunk_size
+        self.embedding_model = embedding_model
         self.overlap = overlap
 
         self.embedder = TextEmbedder(
@@ -103,8 +104,10 @@ class IngestionPipeline:
         if self.vector_store is None:
             raise RuntimeError("No documents to save.")
 
-        self.vector_store.save(directory)
+        self.vector_store.save(directory, self.embedding_model)
 
     def load(self, directory: str | Path) -> None:
 
-        self.vector_store = FAISSVectorStore.load(directory)
+        self.vector_store = FAISSVectorStore.load(
+            directory, self.embedding_model
+        )
